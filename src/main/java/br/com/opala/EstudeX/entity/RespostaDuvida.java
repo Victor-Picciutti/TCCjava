@@ -1,0 +1,32 @@
+package br.com.opala.EstudeX.entity;
+
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.time.LocalDateTime;
+
+@Getter
+@Setter
+@Entity
+@Table(name = "RespostaDuvida")
+public class RespostaDuvida
+{
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "idRespostaDuvida")
+    private Integer id;
+    @Column(name = "momento")
+    private LocalDateTime momento;
+    @Column(name = "ConteudoResposta")
+    private String ConteudoResposta;
+
+    @ManyToOne
+    @JoinColumn(name = "idUtilizador")
+    private Utilizador utilizador;
+
+    @ManyToOne
+    @JoinColumn(name = "idDuvida")
+    private Duvida duvida;
+}
